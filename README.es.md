@@ -1,0 +1,74 @@
+[🇬🇧 English](README.md) · [🇮🇹 Italiano](README.it.md) · 🇪🇸 **Español** · [🇫🇷 Français](README.fr.md) · [🇩🇪 Deutsch](README.de.md)
+
+# MACODER — agente personal de programación para Mac Intel
+
+App de escritorio privada, de un solo usuario, para tus repositorios.
+Trabaja con **Ollama solo local**, propone un plan, muestra el diff, ejecuta
+pruebas autorizadas, hace commit y push a GitHub bajo reglas estrictas.
+Sin nube, sin cuentas, sin telemetría.
+
+![demo](docs/demo-es.gif)
+
+![screenshot](docs/screenshot-es.png)
+
+*Demo: ejecución real de las herramientas CLI incluidas (salida en italiano,
+el idioma de la herramienta). En el GIF corren en un sandbox de prueba —
+en tu Mac mostrarán macOS 12.x y tus modelos.*
+
+## Cómo funciona
+
+Pruébala (macOS Monterey Intel, venv Python 3.11):
+
+```
+python3 tools/check_env.py
+python3 tools/advise_config.py
+python -m pytest -q
+python -m app.main --demo
+```
+
+Flujo: petición → análisis del repo → plan legible (tú apruebas) → propuesta
+de parche → diff → pruebas autorizadas → commit en rama `agent/...` → push
+solo al remoto autorizado → resumen.
+
+## Cadenas de modelos
+
+El asesor (`tools/advise_config.py`) detecta tu hardware real y recomienda
+una cadena planner → coder:
+
+| cadena | planner | coder | nota |
+|---|---|---|---|
+| rápida | qwen2.5-coder:1.5b | qwen2.5-coder:3b | pruebas rápidas |
+| equilibrada | qwen2.5-coder:3b | qwen2.5-coder:7b | valor recomendado |
+| calidad | qwen2.5-coder:7b | qwen2.5-coder:14b | lento en CPU 2013 |
+
+Se configuran en `config.toml` bajo `[models]`, o se copian del asesor
+(`--write config.suggested.toml`).
+
+## Las piezas
+
+- **app/ui/** — escritorio PySide6: chat, plan, diff, git, ajustes + Keychain.
+- **app/agent/** — orquestador con checkpoint y rollback.
+- **app/llm/** — cliente solo-stdlib hacia tu Ollama local.
+- **app/tools/** — la única allowlist: lectura, búsqueda, parche, git, pruebas.
+- **app/security/** — bloqueos path traversal, filtros de secretos, política
+  push (jamás force push, jamás push a la rama por defecto sin confirmación,
+  solo remoto autorizado). El token de GitHub vive **solo en el Keychain macOS**.
+- **app/advisor.py** — detecta el hardware y recomienda cadenas de modelos.
+- **app/storage/** — SQLite para historial y estado. Nada de secretos dentro.
+
+Guía completa: `docs/RUN.md`. Guía del token: `docs/GITHUB_TOKEN.md`.
+
+## Límites honestos
+
+- Solo CPU en un Mac 2013: los modelos pequeños responden en decenas de
+  segundos. La demo funciona sin ningún modelo.
+- UI de escritorio y Keychain verificados **solo en un Mac real**, jamás
+  prometidos desde otro lugar.
+- El modelo solo emite JSON validado: nunca toca archivos, shell o red
+  directamente. Los contenidos del repo se tratan como datos no confiables.
+
+## Licencia
+
+MIT — ver `LICENSE`.
+
+<p align="center">BoduareLabs ©</p>

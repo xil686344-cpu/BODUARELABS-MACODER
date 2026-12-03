@@ -53,7 +53,7 @@ CATALOG: dict[str, ModelSpec] = {
 PROFILES = [
     {"name": "veloce",
      "planner": "qwen2.5-coder:1.5b", "coder": "qwen2.5-coder:3b",
-     "note": "Risposte rapide, qualità base. Per provare e задачи piccole."},
+     "note": "Risposte rapide, qualità base. Per provare."},
     {"name": "equilibrata",
      "planner": "qwen2.5-coder:3b", "coder": "qwen2.5-coder:7b",
      "note": "Default consigliato su Mac Pro 2013: piani veloci, patch solide."},

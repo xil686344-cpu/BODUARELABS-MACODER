@@ -1,55 +1,74 @@
-# Agente personale di programmazione — macOS Monterey Intel
+🇬🇧 **English** · [🇮🇹 Italiano](README.it.md) · [🇪🇸 Español](README.es.md) · [🇫🇷 Français](README.fr.md) · [🇩🇪 Deutsch](README.de.md)
 
-App desktop privata, monoutente, per uso personale. Lavora sui tuoi repository
-con Ollama **solo locale**, propone piani, mostra diff, esegue test autorizzati,
-fa commit e push su GitHub secondo regole rigide. Niente cloud, niente account,
-niente telemetria.
+# MACODER — personal coding agent for Intel Macs
 
-Target verificato sulla carta: **macOS Monterey 12.x Intel x86_64, CPU-only**.
-Requisiti reali confermati dallo script `tools/check_env.py` (da eseguire sul Mac).
+Private, single-user desktop app for your own repositories. It works with
+**local-only Ollama**, proposes a plan, shows the diff, runs authorized
+tests, commits and pushes to GitHub under strict safety rules.
+No cloud, no accounts, no telemetry.
 
-## Avvio rapido (sul Mac)
+![demo](docs/demo-en.gif)
 
-```bash
-# 1. Python 3.11 da python.org (MAI toccare il Python di sistema), poi:
-python3.11 -m venv .venv
-source .venv/bin/activate
+![screenshot](docs/screenshot-en.png)
 
-# 2. Ispezione ambiente (read-only, non installa nulla):
-python tools/check_env.py
+*Demo: real run of the included CLI tools (output in Italian, the tool's
+language). In the GIF they run in a test sandbox — on your Mac they report
+macOS 12.x and your models.*
 
-# 3. Dipendenze nel venv:
-pip install -r requirements.txt
+## How it works
 
-# 4. Test:
+Try it (macOS Monterey Intel, Python 3.11 venv):
+
+```
+python3 tools/check_env.py
+python3 tools/advise_config.py
 python -m pytest -q
-
-# 5. Configurazione:
-cp config.example.toml config.toml   # e compila repo_path, model, remote
-
-# 6. Avvio:
-python -m app.main            # oppure: python -m app.main --demo (senza Ollama)
+python -m app.main --demo
 ```
 
-Dettagli completi in `docs/RUN.md`. Token GitHub: `docs/GITHUB_TOKEN.md`.
+Flow: request → repo analysis → readable plan (you approve) → patch
+proposal → diff → authorized tests → commit on `agent/...` branch → push
+only to the authorized remote → summary.
 
-## Struttura
+## Model chains
 
-```
-app/            # ui/ agent/ llm/ tools/ security/ storage/ advisor.py
-  # advisor.py = consulente: rileva il Mac e propone catene planner->coder
-tools/          # check_env.py (read-only) + advise_config.py (consulente CLI)
-tests/          # pytest: policy, segreti, patch, db, ollama, git, advisor
-docs/           # PLAN.md, RUN.md, GITHUB_TOKEN.md
-demo_repo/      # progetto esempio per la modalità demo (nessun modello richiesto)
-config.example.toml
-requirements.txt
-```
+The advisor (`tools/advise_config.py`) probes your real hardware and
+recommends a planner → coder chain:
 
-## Regole di sicurezza (sintesi)
+| chain | planner | coder | note |
+|---|---|---|---|
+| fast | qwen2.5-coder:1.5b | qwen2.5-coder:3b | quick tries |
+| balanced | qwen2.5-coder:3b | qwen2.5-coder:7b | recommended default |
+| quality | qwen2.5-coder:7b | qwen2.5-coder:14b | slow on 2013 CPU |
 
-- Il modello emette solo JSON validato: mai shell, mai file fuori repo.
-- Checkpoint prima di applicare, rollback che non tocca il tuo lavoro.
-- Mai force push / reset --hard / storia riscritta; mai push su default branch
-  senza conferma esplicita; push solo verso remote autorizzato.
-- Token GitHub solo in Keychain macOS. Mai in file, log, prompt o chat.
+Configured in `config.toml` under `[models]`, or copied from the
+advisor (`--write config.suggested.toml`).
+
+## The parts
+
+- **app/ui/** — PySide6 desktop: chat, plan, diff, git, settings + Keychain.
+- **app/agent/** — orchestrator with checkpoint and rollback.
+- **app/llm/** — stdlib-only client to your local Ollama endpoint.
+- **app/tools/** — the only allowlist: read, search, patch, git, tests.
+- **app/security/** — path traversal blocks, secret filters, push policy
+  (never force push, never push to the default branch without confirmation,
+  only the authorized remote). GitHub token lives **only in macOS Keychain**.
+- **app/advisor.py** — hardware probe + model-chain recommendations.
+- **app/storage/** — SQLite for history and local state. No secrets inside.
+
+Full guide: `docs/RUN.md`. Token guide: `docs/GITHUB_TOKEN.md`.
+
+## Honest limits
+
+- CPU-only on a 2013 Mac: small models answer in tens of seconds. Demo mode
+  works without any model.
+- Desktop UI and Keychain storage are verified **only on a real Mac**,
+  never promised from anywhere else.
+- The model only emits validated JSON: it never touches files, shell or
+  network directly. Repo contents are treated as untrusted data.
+
+## License
+
+MIT — see `LICENSE`.
+
+<p align="center">BoduareLabs ©</p>
