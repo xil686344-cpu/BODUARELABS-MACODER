@@ -63,6 +63,7 @@ catena" (con pulsante "Copia config suggerita").
 
 ```bash
 cp config.example.toml config.toml
+cp gitignore.txt .gitignore   # il workspace non accetta nomi che iniziano col punto
 # compila: repo path, model, authorized_remote (https o ssh, senza token)
 ```
 

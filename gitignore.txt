@@ -1,0 +1,9 @@
+# File modello per il .gitignore del repository.
+# Copialo in ".gitignore" (con il punto) nella root del progetto.
+# Nel repo GitHub esiste già come .gitignore vero e proprio.
+config.toml
+config.suggested.toml
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/

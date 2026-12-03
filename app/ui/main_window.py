@@ -45,6 +45,7 @@ class MainWindow(QMainWindow):
     def _build(self):
         tabs = QTabWidget()
         self.setCentralWidget(tabs)
+        self.statusBar().showMessage("BoduareLabs © · 100% locale, niente cloud")
         tabs.addTab(self._chat_tab(), "Chat")
         tabs.addTab(self._plan_tab(), "Piano")
         tabs.addTab(self._diff_tab(), "Diff")
