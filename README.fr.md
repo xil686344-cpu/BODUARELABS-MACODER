@@ -77,6 +77,14 @@ Guide complet : `docs/RUN.md`. Guide du token : `docs/GITHUB_TOKEN.md`.
   ou réseau directement. Les contenus du dépôt sont traités comme des données
   non fiables.
 
+## Monterey sur Mac Pro 2013 (Trashcan) : TIPS et SOLUTIONS
+
+Pensé pour ce Mac : **Mac Pro 2013 (MacPro6,1, Trashcan) — Xeon 6 cœurs, 64 Go de RAM, double AMD FirePro D500 — sous macOS Monterey (12.x)**, le dernier macOS officiel pour cette machine. Catalina reste pris en charge : ci-dessous des notes pour Monterey.
+
+- **Ollama local** : `ollama pull qwen2.5-coder:7b` — avec 64 Go ça tourne en CPU sans souci ; l'endpoint reste `http://127.0.0.1:11434`. La première réponse est lente, c'est normal.
+- **Python/venv** : `python3 -m venv .venv && source .venv/bin/activate` avec Python Intel de python.org (pas celui du système).
+- **Clés et droits** : uniquement dans `config` local ou env, jamais dans le dépôt ; GitHub retire le bit exécutable → `chmod +x *.sh` si besoin.
+
 ## Licence
 
 MIT — voir `LICENSE`.
