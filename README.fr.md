@@ -7,13 +7,21 @@ App de bureau privée, mono-utilisateur, pour tes dépôts. Elle travaille avec
 tests autorisés, commit et pousse vers GitHub sous des règles strictes.
 Ni cloud, ni comptes, ni télémétrie.
 
-![demo](docs/demo-fr.gif)
+![tester](docs/demo-fr.gif)
 
-![screenshot](docs/screenshot-fr.png)
+*Testeur de modèles compatibles (en premier) : détecte la machine et
+recommande des chaînes planner → coder. Exécution réelle dans un sandbox
+de test — sur ton Mac ils afficheront macOS 12.x et tes modèles.*
 
-*Démo : exécution réelle des outils CLI inclus (sortie en italien, la langue
-de l'outil). Dans le GIF ils tournent dans un sandbox de test — sur ton Mac
-ils afficheront macOS 12.x et tes modèles.*
+![screenshot tester](docs/screenshot-fr.png)
+
+![la vraie app](docs/app-fr.gif)
+
+*La vraie app de bureau : chat → plan → diff → test → commit → push.
+Maquette simulée avec les vrais textes de l'interface — captures réelles
+uniquement depuis un Mac.*
+
+![screenshot app](docs/app-fr.png)
 
 ## Comment ça marche
 

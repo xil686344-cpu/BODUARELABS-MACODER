@@ -7,12 +7,21 @@ App desktop privata, monoutente, per i tuoi repository. Lavora con
 autorizzati, committa e pusha su GitHub secondo regole rigide.
 Niente cloud, niente account, niente telemetria.
 
-![demo](docs/demo-it.gif)
+![tester](docs/demo-it.gif)
 
-![screenshot](docs/screenshot-it.png)
-
-*Demo: esecuzione reale degli strumenti CLI inclusi. Nella GIF girano in una
+*Tester modelli compatibili (per primo): rileva la macchina e consiglia
+catene planner → coder. Esecuzione reale degli strumenti inclusi in una
 sandbox di prova — sul tuo Mac riporteranno macOS 12.x e i tuoi modelli.*
+
+![screenshot tester](docs/screenshot-it.png)
+
+![l'app vera](docs/app-it.gif)
+
+*L'app desktop vera: chat → piano → diff → test → commit → push.
+Anteprima simulata dai testi reali dell'interfaccia — screenshot veri
+solo dal Mac.*
+
+![screenshot app](docs/app-it.png)
 
 ## Come funziona
 

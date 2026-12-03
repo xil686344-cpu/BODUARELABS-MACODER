@@ -7,13 +7,21 @@ Arbeitet mit **ausschließlich lokalem Ollama**, schlägt einen Plan vor,
 zeigt den Diff, führt freigegebene Tests aus, committet und pusht zu GitHub
 unter strengen Regeln. Keine Cloud, keine Konten, keine Telemetrie.
 
-![demo](docs/demo-de.gif)
+![tester](docs/demo-de.gif)
 
-![screenshot](docs/screenshot-de.png)
+*Kompatibilitäts-Tester (zuerst): erkennt die Maschine und empfiehlt
+Planner → Coder-Ketten. Echte Ausführung in einer Test-Sandbox — auf deinem
+Mac meldet sie macOS 12.x und deine Modelle.*
 
-*Demo: echte Ausführung der mitgelieferten CLI-Tools (Ausgabe auf Italienisch,
-der Sprache des Tools). Im GIF laufen sie in einer Test-Sandbox — auf deinem
-Mac melden sie macOS 12.x und deine Modelle.*
+![screenshot tester](docs/screenshot-de.png)
+
+![die echte App](docs/app-de.gif)
+
+*Die echte Desktop-App: Chat → Plan → Diff → Test → Commit → Push.
+Simuliertes Mockup mit den echten Interface-Texten — echte Screenshots
+nur von einem Mac.*
+
+![screenshot app](docs/app-de.png)
 
 ## So funktioniert's
 

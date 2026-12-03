@@ -7,13 +7,21 @@ Trabaja con **Ollama solo local**, propone un plan, muestra el diff, ejecuta
 pruebas autorizadas, hace commit y push a GitHub bajo reglas estrictas.
 Sin nube, sin cuentas, sin telemetría.
 
-![demo](docs/demo-es.gif)
+![tester](docs/demo-es.gif)
 
-![screenshot](docs/screenshot-es.png)
+*Tester de modelos compatibles (primero): detecta la máquina y recomienda
+cadenas planner → coder. Ejecución real en un sandbox de prueba — en tu Mac
+mostrarán macOS 12.x y tus modelos.*
 
-*Demo: ejecución real de las herramientas CLI incluidas (salida en italiano,
-el idioma de la herramienta). En el GIF corren en un sandbox de prueba —
-en tu Mac mostrarán macOS 12.x y tus modelos.*
+![screenshot tester](docs/screenshot-es.png)
+
+![la app real](docs/app-es.gif)
+
+*La app de escritorio real: chat → plan → diff → test → commit → push.
+Maqueta simulada con los textos reales de la interfaz — capturas reales
+solo desde un Mac.*
+
+![screenshot app](docs/app-es.png)
 
 ## Cómo funciona
 

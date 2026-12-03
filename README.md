@@ -7,13 +7,21 @@ Private, single-user desktop app for your own repositories. It works with
 tests, commits and pushes to GitHub under strict safety rules.
 No cloud, no accounts, no telemetry.
 
-![demo](docs/demo-en.gif)
+![tester](docs/demo-en.gif)
 
-![screenshot](docs/screenshot-en.png)
+*Compatible-models tester (first): probes the machine and recommends
+planner → coder chains. Real run of the included CLI tools in a test
+sandbox — on your Mac they report macOS 12.x and your models.*
 
-*Demo: real run of the included CLI tools (output in Italian, the tool's
-language). In the GIF they run in a test sandbox — on your Mac they report
-macOS 12.x and your models.*
+![screenshot tester](docs/screenshot-en.png)
+
+![the real app](docs/app-en.gif)
+
+*The real desktop app: chat → plan → diff → test → commit → push.
+Simulated preview built from the actual UI strings — true screenshots
+only from a Mac.*
+
+![screenshot app](docs/app-en.png)
 
 ## How it works
 
