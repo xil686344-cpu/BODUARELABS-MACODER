@@ -75,6 +75,14 @@ Full guide: `docs/RUN.md`. Token guide: `docs/GITHUB_TOKEN.md`.
 - The model only emits validated JSON: it never touches files, shell or
   network directly. Repo contents are treated as untrusted data.
 
+## Monterey on Mac Pro 2013 (Trashcan): TIPS and WORKAROUNDS
+
+Written for this Mac: **Mac Pro 2013 (MacPro6,1, Trashcan) — 6-core Xeon, 64 GB RAM, dual AMD FirePro D500 — running macOS Monterey (12.x)**, the last official macOS for this machine. Catalina is still supported: below are extra notes for Monterey.
+
+- **Local Ollama**: `ollama pull qwen2.5-coder:7b` — with 64 GB it runs on CPU with no trouble; endpoint stays `http://127.0.0.1:11434`. The first answer is slow, that's normal.
+- **Python/venv**: `python3 -m venv .venv && source .venv/bin/activate` with python.org Intel Python (not system Python).
+- **Keys and permissions**: only in local `config` or env, never in the repo; files from GitHub lose the exec bit → `chmod +x *.sh` if needed.
+
 ## License
 
 MIT — see `LICENSE`.
