@@ -1,0 +1,7 @@
+# Dipendenze — ambiente virtuale su macOS Monterey Intel.
+# Niente pacchetti di sistema: tutto qui dentro, installato nel venv.
+# PySide6 6.5.3 = Qt 6.5 LTS: supporta macOS 11+, wheel universal2 (x86_64 incluso).
+# Versioni successive di Qt alzano il minimo macOS: restare su 6.5.x salvo verifica.
+PySide6==6.5.3
+keyring>=24.0.0      # backend Keychain nativo macOS (niente token su riga comando)
+pytest>=7.4.0        # solo per i test in locale

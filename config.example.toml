@@ -1,0 +1,26 @@
+# Copia in config.toml e compila. MAI token o segreti qui dentro.
+# Catena planner -> coder: il planner piccolo fa il piano in fretta,
+# il coder più capace scrive le patch. Generabile con advise_config.py.
+# Per compatibilità, resta valido anche il vecchio `model = ...` sotto [ollama].
+[models]
+planner = "qwen2.5-coder:3b"
+coder = "qwen2.5-coder:7b"
+
+[ollama]
+endpoint = "http://127.0.0.1:11434"
+timeout_seconds = 300
+
+[repo]
+path = ""                    # es. /Users/tuo-nome/progetti/mio-repo
+default_branch = "main"
+
+[github]
+# Remote autorizzato al push, formato https o ssh. Vuoto = push disabilitato.
+authorized_remote = ""
+# Push automatico consentito SOLO per queste coppie repo:branch (uguale normalizzato).
+auto_push_branches = []       # es. ["github.com/utente/repo:agent/lavoro"]
+
+[tests]
+# Nome -> comando (solo questi eseguibili, cwd = repo). {PYTHON} = interprete corrente.
+[tests.allowed]
+pytest = ["{PYTHON}", "-m", "pytest", "-q"]
