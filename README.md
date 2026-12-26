@@ -88,3 +88,8 @@ Written for this Mac: **Mac Pro 2013 (MacPro6,1, Trashcan) — 6-core Xeon, 64 G
 MIT — see `LICENSE`.
 
 <p align="center">BoduareLabs ©</p>
+
+## Linea base di pensiero — metodo "Ruoli, non contenitori" (2026-12-26)
+Vedi `METODO-LINEA-BASE.md` nella root di questa repo (testo completo, 8 fasi).
+Attivala con: "applica la linea base" / "brainstorming vero" / "non e' il massimo".
+Regola: classifica prima i vincoli (H hard / E engineering / C convenzionale / I ignoto), separa i ruoli dai contenitori, prototipo minimo con soglia scritta prima. Ogni "impossibile" va datato: "impossibile con [strumenti] al [data]".
